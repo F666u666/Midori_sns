@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地獄ちゃん SNS戦略書</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0eb;
+    --red: #c8203a;
+    --red-light: #f0d0d5;
+    --gray: #2a2a2a;
+    --gray-mid: #555;
+    --gray-light: #e8e3de;
+    --accent: #c8203a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    );
+  }
+
+  .cover-tag {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .cover-main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-account {
+    font-size: clamp(72px, 12vw, 120px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .cover-account span {
+    color: var(--red);
+  }
+
+  .cover-subtitle {
+    font-size: 16px;
+    color: rgba(245,240,235,0.5);
+    letter-spacing: 0.1em;
+    font-weight: 300;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    margin-top: 24px;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-profile {
+    font-size: 13px;
+    color: rgba(245,240,235,0.4);
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  .cover-date {
+    font-size: 11px;
+    color: rgba(245,240,235,0.25);
+    letter-spacing: 0.2em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 60px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  section:nth-child(even) {
+    background: #f0ebe5;
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    color: var(--black);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--gray-mid);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  /* CONCEPT BOX */
+  .concept-box {
+    background: var(--black);
+    color: var(--white);
+    padding: 48px;
+    margin: 40px 0;
+  }
+
+  .concept-box .label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .concept-name {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .concept-desc {
+    font-size: 14px;
+    color: rgba(245,240,235,0.6);
+    line-height: 2;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    font-weight: 300;
+  }
+
+  /* PROFILE TAG */
+  .profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 24px 0;
+  }
+
+  .tag {
+    background: var(--black);
+    color: var(--white);
+    font-size: 12px;
+    padding: 6px 14px;
+    font-weight: 500;
+  }
+
+  .tag.red {
+    background: var(--red);
+  }
+
+  /* PLATFORM GRID */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .platform-card {
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--gray-light);
+  }
+
+  .platform-card.featured {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  .platform-name {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .platform-card.featured .platform-name {
+    color: var(--red);
+  }
+
+  .platform-role {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .platform-card.featured .platform-role {
+    color: rgba(245,240,235,0.4);
+  }
+
+  .platform-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--gray-mid);
+    margin: 0;
+  }
+
+  .platform-card.featured .platform-desc {
+    color: rgba(245,240,235,0.6);
+  }
+
+  .platform-freq {
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 700;
+    margin-top: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  /* CONTENT PILLARS */
+  .pillar {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .pillar:last-child { border-bottom: none; }
+
+  .pillar-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--red-light);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .pillar-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--black);
+  }
+
+  .pillar-items {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .pillar-items li {
+    font-size: 13px;
+    color: var(--gray-mid);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    margin: 0;
+  }
+
+  .pillar-items li::before {
+    content: '―';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 10px;
+  }
+
+  /* MONETIZE TIMELINE */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+  }
+
+  .timeline-item {
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--gray-light);
+    position: relative;
+  }
+
+  .timeline-item:first-child {
+    background: var(--gray-light);
+  }
+
+  .timeline-item:last-child {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  .timeline-period {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .timeline-item:last-child .timeline-period {
+    color: var(--red);
+  }
+
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  .timeline-item:last-child .timeline-title {
+    color: var(--white);
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .timeline-item:last-child .timeline-desc {
+    color: rgba(245,240,235,0.6);
+  }
+
+  .timeline-amount {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--red);
+    margin-top: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  /* AFFILIATE */
+  .affiliate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin: 40px 0;
+  }
+
+  .affiliate-card {
+    padding: 28px;
+    border: 1px solid var(--gray-light);
+    background: var(--white);
+  }
+
+  .affiliate-type {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .affiliate-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .affiliate-price {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .affiliate-price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gray-mid);
+  }
+
+  .affiliate-reason {
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* FIRST 10 POSTS */
+  .posts-list {
+    margin: 40px 0;
+  }
+
+  .post-item {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 20px;
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .post-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    padding-top: 2px;
+  }
+
+  .post-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .post-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .post-badge.hook { background: var(--red); color: var(--white); }
+  .post-badge.affiliate { background: var(--black); color: var(--white); }
+  .post-badge.viral { background: var(--gray-light); color: var(--black); }
+  .post-badge.deep { background: var(--red-light); color: var(--red); }
+
+  /* RULE BOX */
+  .rule-box {
+    border-left: 4px solid var(--red);
+    padding: 24px 32px;
+    margin: 32px 0;
+    background: var(--white);
+  }
+
+  .rule-box h3 {
+    margin-bottom: 8px;
+  }
+
+  .rule-box p {
+    margin: 0;
+  }
+
+  /* PROFILE TEXT */
+  .profile-text-box {
+    background: var(--black);
+    padding: 40px;
+    margin: 32px 0;
+  }
+
+  .profile-text-box .platform-label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .profile-text-box p {
+    color: rgba(245,240,235,0.8);
+    font-size: 15px;
+    line-height: 2;
+    margin: 0;
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    color: rgba(245,240,235,0.3);
+    font-size: 11px;
+    margin: 0;
+    letter-spacing: 0.2em;
+  }
+
+  .footer-mark {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--red);
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 768px) {
+    .cover { padding: 40px 24px; }
+    section { padding: 60px 24px; }
+    .platform-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr; }
+    .affiliate-grid { grid-template-columns: 1fr; }
+    .post-item { grid-template-columns: 24px 1fr; }
+    .post-badge { display: none; }
+    footer { flex-direction: column; gap: 16px; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">SNS マネタイズ 戦略書 / 2026</div>
+  <div class="cover-main">
+    <div class="cover-account">地獄<span>ちゃん</span></div>
+    <div class="cover-subtitle">圧倒的格下感で月20万を稼ぐ｜SNSキャラクター戦略 完全設計書</div>
+  </div>
+  <div class="cover-footer">
+    <div class="cover-profile">
+      36歳 / 派遣OL / 1K一人暮らし<br>
+      彼氏いるのにレス / 貯金ほぼゼロ / 婚活中
+    </div>
+    <div class="cover-date">CONFIDENTIAL / 2026.03</div>
+  </div>
+</div>
+
+<!-- 01 コンセプト -->
+<section>
+  <div class="section-num">01 — CONCEPT</div>
+  <h2>キャラクター設計</h2>
+
+  <div class="concept-box">
+    <div class="label">Account Name</div>
+    <div class="concept-name">地獄ちゃん</div>
+    <div class="concept-desc">
+      36歳派遣OL / 貯金ほぼゼロ / 1K一人暮らし / 彼氏いるのにレス / それでも婚活したい / 本当に限界な日常垂れ流してます
+    </div>
+  </div>
+
+  <h3>なぜこのキャラクターが強いのか</h3>
+  <p>「すごい人が教える」ではなく「自分より少し下の人間の日常を見る」という構造。見ている人に2種類の心理が働く。「私と同じだ、わかる」という共感と、「自分はまだマシだ」という安心感。両方が<strong style="color:var(--black);">見続ける理由</strong>になる。</p>
+  <p>参照モデル：@mu0753（Instagram 32.5万フォロワー）。「35歳彼女なし社畜」というキャラだけで32万人。内容は社畜メシでも乾燥機でも何でもいい。ジャンルではなく人間を見に来ている。</p>
+
+  <div class="profile-tags">
+    <span class="tag red">36歳</span>
+    <span class="tag">派遣OL</span>
+    <span class="tag">築37年1K</span>
+    <span class="tag">彼氏いるのにレス</span>
+    <span class="tag">貯金ゼロ</span>
+    <span class="tag">婚活中</span>
+    <span class="tag">レンジとケトルだけで生きてる</span>
+  </div>
+
+  <div class="rule-box">
+    <h3>鉄則：キャラを作らなくていい</h3>
+    <p>全部本物の属性。嘘をつく必要がない。そのまま出すだけ。顔出し不要。部屋・手元・後ろ姿・テロップだけで成立する。</p>
+  </div>
+</section>
+
+<!-- 02 プラットフォーム -->
+<section>
+  <div class="section-num">02 — PLATFORM</div>
+  <h2>プラットフォーム<br>役割分担</h2>
+
+  <div class="platform-grid">
+    <div class="platform-card featured">
+      <div class="platform-name">TikTok</div>
+      <div class="platform-role">主戦場 / 拡散・認知</div>
+      <p class="platform-desc">10〜20代への拡散と認知獲得。テロップ動画・後ろ姿・部屋だけで完結。アルゴリズムが新規に届けてくれる。まずここを育てる。</p>
+      <div class="platform-freq">週3本 / 60〜90秒</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Threads</div>
+      <div class="platform-role">隠し玉 / 40代女性</div>
+      <p class="platform-desc">40代女性ユーザーが多く、婚活・転職・将来不安への購買力が高い。競合がまだ少ない今が参入タイミング。Instagramと連携でほぼゼロコスト運用が可能。</p>
+      <div class="platform-freq" style="color: var(--black);">毎日1投稿（テキストのみでOK）</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">Instagram</div>
+      <div class="platform-role">ファン化 / 30代女性</div>
+      <p class="platform-desc">リールでTikTok動画を流用。ストーリーで質問・投票を回してファンとの距離を縮める。アフィリリンクをここに集約する。</p>
+      <div class="platform-freq" style="color: var(--black);">リール週3 ＋ ストーリー毎日</div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-name">X</div>
+      <div class="platform-role">バズ / 本音テキスト</div>
+      <p class="platform-desc">「地獄ちゃん」の生の本音をテキストで垂れ流す。「彼氏から連絡ない」「今月残高ヤバい」をそのまま投稿。共感リポストでバズりやすい。</p>
+      <div class="platform-freq" style="color: var(--black);">毎日1〜2本</div>
+    </div>
+  </div>
+
+  <h3>プロフィール文（各プラットフォーム共通ベース）</h3>
+
+  <div class="profile-text-box">
+    <div class="platform-label">Profile Text</div>
+    <p>36歳 派遣OL｜貯金ほぼゼロ｜築37年の1K一人暮らし｜彼氏いるのにレス｜それでも婚活したい｜本当に限界な日常を垂れ流してます</p>
+  </div>
+
+  <p style="font-size:13px; color: var(--gray-mid);">TikTok・Instagramは文字数制限に合わせて短縮。Threadsは「40代のあなたに見てほしい」の一言を追加するとターゲットに刺さりやすい。</p>
+</section>
+
+<!-- 03 コンテンツ -->
+<section>
+  <div class="section-num">03 — CONTENT</div>
+  <h2>コンテンツ設計</h2>
+
+  <div class="pillar">
+    <div class="pillar-num">01</div>
+    <div>
+      <div class="pillar-title">婚活・セックスレス</div>
+      <p style="font-size:13px; margin-bottom:8px;">アフィリ（婚活アプリ）への誘導導線。30〜40代女性の最大の関心事。彼氏がいるのにレスという状況が「で、どうなった？」という続きを見たくなる構造を生む。</p>
+      <ul class="pillar-items">
+        <li>彼氏いるのにレスになった話</li>
+        <li>バツイチ男性と付き合うリスク</li>
+        <li>1年記念日に何もなかった夜</li>
+        <li>薬指に指輪したい36歳の本音</li>
+        <li>婚活アプリ使ってみたら変な男しかいなかった話</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num">02</div>
+    <div>
+      <div class="pillar-title">仕事・転職</div>
+      <p style="font-size:13px; margin-bottom:8px;">アフィリ（転職サービス）への誘導導線。「36歳で転職できるのか」という不安は同世代に刺さる。みどりさんが当事者だから嘘がない。</p>
+      <ul class="pillar-items">
+        <li>繁忙期で頭がどうにかなりそうな話</li>
+        <li>派遣社員の給料明細、見せます</li>
+        <li>36歳で転職できるのか、転職サイト登録してみた</li>
+        <li>正社員になれなかった私の話</li>
+        <li>このまま派遣で40代になったらどうなるか考えてみた</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num">03</div>
+    <div>
+      <div class="pillar-title">限界・お金・生活</div>
+      <p style="font-size:13px; margin-bottom:8px;">キャラの底辺感を出す核心コンテンツ。「自分より下がいる安心感」を提供しながら共感を獲得。部屋・飯・残高を見せるだけでいい。</p>
+      <ul class="pillar-items">
+        <li>築37年の1K部屋、晒します</li>
+        <li>レンジとケトルだけで生きてる飯</li>
+        <li>給料日後の残高が地獄</li>
+        <li>貯金ゼロの36歳の家計簿</li>
+        <li>一人暮らし15年目の現実</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num">04</div>
+    <div>
+      <div class="pillar-title">やらかし過去回</div>
+      <p style="font-size:13px; margin-bottom:8px;">フォロワーが深くハマるコンテンツ。過去のやらかしは「この人、面白い」という信頼感とキャラへの愛着を生む。小出しにして引きを作る。</p>
+      <ul class="pillar-items">
+        <li>不倫がバレた時の話（全部話す）</li>
+        <li>遠距離で失敗した話</li>
+        <li>ヤバい男の見分け方（実体験）</li>
+        <li>リボ払いで地獄を見た話</li>
+        <li>父が急死して実家に帰れなくなった話</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 最初の10本 -->
+<section>
+  <div class="section-num">04 — FIRST POSTS</div>
+  <h2>最初の10本<br>動画ネタ</h2>
+  <p>最初の3本でキャラを立て、その後に共感・やらかし・アフィリ誘導を交互に挟む構成。1本目で「この人誰？」と思わせ、3本目で「フォローしよう」と思わせる。</p>
+
+  <div class="posts-list">
+    <div class="post-item">
+      <div class="post-num">01</div>
+      <p class="post-title">36歳・派遣・彼氏いるのにレス・貯金ゼロ・婚活中。どこにも当てはまらない私の自己紹介</p>
+      <span class="post-badge hook">HOOK</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">02</div>
+      <p class="post-title">給料日後の残高が地獄すぎて笑えない【派遣OL 36歳のリアル】</p>
+      <span class="post-badge viral">VIRAL</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">03</div>
+      <p class="post-title">彼氏いるのに半年でレスになった話。何がいけなかったのか今でもわからない</p>
+      <span class="post-badge viral">VIRAL</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">04</div>
+      <p class="post-title">築37年の1K、見せます。これが36歳一人暮らし15年目の現実</p>
+      <span class="post-badge viral">VIRAL</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">05</div>
+      <p class="post-title">繁忙期で頭がどうにかなりそうで、転職サイト登録した夜の話</p>
+      <span class="post-badge affiliate">AFFILIATE</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">06</div>
+      <p class="post-title">不倫がバレた時の話、全部話します（当時26歳）</p>
+      <span class="post-badge deep">DEEP</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">07</div>
+      <p class="post-title">36歳で転職できるのか。派遣社員が転職活動を始めてみた結果</p>
+      <span class="post-badge affiliate">AFFILIATE</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">08</div>
+      <p class="post-title">バツイチ彼氏と1年記念日、何もなかった。そのままケンカした夜</p>
+      <span class="post-badge viral">VIRAL</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">09</div>
+      <p class="post-title">36歳が婚活アプリを入れてみた話。出てくる男のレベルが地獄だった</p>
+      <span class="post-badge affiliate">AFFILIATE</span>
+    </div>
+    <div class="post-item">
+      <div class="post-num">10</div>
+      <p class="post-title">リボ払いで地獄を見た20代の話と、家計簿をつけ始めた今の話</p>
+      <span class="post-badge deep">DEEP</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+    <div style="display:flex; align-items:center; gap:6px;"><span class="post-badge hook">HOOK</span><span style="font-size:11px; color:var(--gray-mid);">最初に見せるフック</span></div>
+    <div style="display:flex; align-items:center; gap:6px;"><span class="post-badge viral">VIRAL</span><span style="font-size:11px; color:var(--gray-mid);">拡散・共感ねらい</span></div>
+    <div style="display:flex; align-items:center; gap:6px;"><span class="post-badge affiliate">AFFILIATE</span><span style="font-size:11px; color:var(--gray-mid);">アフィリ誘導</span></div>
+    <div style="display:flex; align-items:center; gap:6px;"><span class="post-badge deep">DEEP</span><span style="font-size:11px; color:var(--gray-mid);">ファン深掘り</span></div>
+  </div>
+</section>
+
+<!-- 05 マネタイズ -->
+<section>
+  <div class="section-num">05 — MONETIZE</div>
+  <h2>マネタイズ設計<br>月20万へのロードマップ</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-period">0〜3ヶ月目</div>
+      <div class="timeline-title">キャラ確立期</div>
+      <p class="timeline-desc">収益を求めない。「地獄ちゃん」というキャラを認知させることだけに集中。フォロワー1,000〜3,000を目指す。アフィリリンクは貼らない。</p>
+      <div class="timeline-amount">¥0</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">3〜6ヶ月目</div>
+      <div class="timeline-title">アフィリ投入期</div>
+      <p class="timeline-desc">転職アフィリと婚活アプリアフィリを自然な流れで差し込む。コンテンツと商材が完全一致しているので押しつけ感ゼロ。月5〜10万を目指す。</p>
+      <div class="timeline-amount">¥5〜10万</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-period">6ヶ月〜</div>
+      <div class="timeline-title">複合収益期</div>
+      <p class="timeline-desc">動画収益＋アフィリ＋案件PRが重なり月20万到達。フォロワー5,000〜1万が目安。案件は1本5〜20万が相場。</p>
+      <div class="timeline-amount">¥20万+</div>
+    </div>
+  </div>
+
+  <h3>アフィリエイト商材の選定</h3>
+
+  <div class="affiliate-grid">
+    <div class="affiliate-card">
+      <div class="affiliate-type">主力商材 A</div>
+      <div class="affiliate-title">転職サービス</div>
+      <div class="affiliate-price">¥5,000〜15,000 <span>/ 1件承認</span></div>
+      <p class="affiliate-reason">「36歳で転職できるのか」という当事者コンテンツで自然に誘導。doda・リクルートエージェント・マイナビ転職など単価が高い。月5〜10件承認で3〜10万円。</p>
+    </div>
+    <div class="affiliate-card">
+      <div class="affiliate-type">主力商材 B</div>
+      <div class="affiliate-title">婚活アプリ・マッチングサービス</div>
+      <div class="affiliate-price">¥2,000〜5,000 <span>/ 1件承認</span></div>
+      <p class="affiliate-reason">「婚活アプリ使ってみた」という実体験コンテンツで誘導。ゼクシィ縁結び・ペアーズ・with など。月10〜20件承認で2〜10万円。</p>
+    </div>
+  </div>
+
+  <div class="rule-box">
+    <h3>アフィリ誘導の鉄則</h3>
+    <p>「PRです」と書いた上で、自分が実際に使った・使ってみたという体験ベースで投稿する。「36歳限界OLが転職サイト登録してみたら〇〇だった」という形式が最も信頼を損なわず転換率が高い。</p>
+  </div>
+</section>
+
+<!-- 06 運用ルール -->
+<section>
+  <div class="section-num">06 — RULES</div>
+  <h2>運用ルール</h2>
+
+  <div class="pillar" style="border-bottom: 1px solid var(--gray-light);">
+    <div class="pillar-num" style="color: var(--red-light);">◎</div>
+    <div>
+      <div class="pillar-title">やること</div>
+      <ul class="pillar-items">
+        <li>全部本音で出す。フィルターをかけない</li>
+        <li>残高・部屋・飯など「地獄感」を証明するビジュアルを積極的に使う</li>
+        <li>コメントへの返信は最初の100人まで必ずする（初速が重要）</li>
+        <li>1本バズらなくても続ける。100本投稿してから判断する</li>
+        <li>Threadsは毎日テキスト1投稿、ゼロコストで回す</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-num" style="color: var(--red-light);">✕</div>
+    <div>
+      <div class="pillar-title">やってはいけないこと</div>
+      <ul class="pillar-items">
+        <li>無理にポジティブにしない。「でも頑張ってます！」は地獄ちゃんのキャラを壊す</li>
+        <li>MLMの話は一切しない。「怪しい人」フィルターがかかる</li>
+        <li>節約術・美容の専門アカウントにしようとしない。ジャンルではなくキャラで戦う</li>
+        <li>フォロワーが少ない初期にアフィリを貼らない。信頼が先、収益は後</li>
+        <li>他のアカウントと比べて落ち込まない。3ヶ月は結果が出ないのが普通</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>CONFIDENTIAL — みどりさん専用 SNS戦略書 / 2026.03</p>
+  <div class="footer-mark">地獄ちゃん</div>
+</footer>
+
+</body>
+</html>
